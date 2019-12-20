@@ -28,7 +28,18 @@ Click on Flash.
 1. Insert a SD card in to Rasberry Pi and connect the keyboard, mouse, WiFi adapter and  monitor.
 1. Set the username and password of pi.
 1. Install docker and initiate docker swarm.
-``>> sudo apt-get update
->> curl -sSL https://get.docker.com | sudo sh 
->>curl -sSL https://cli.openfaas.com | sudo sh
->> sudo docker swarm init
+
+`sudo apt-get update`
+
+`curl -sSL https://get.docker.com | sudo sh    `
+
+`curl -sSL https://cli.openfaas.com | sudo sh`
+
+`sudo docker swarm init`
+1. Similarly prepare other raspberry pi devices as mentioned above.
+1. At worker machine type below command to join swarm cluster:
+
+Example
+`docker swarm join --token SWMTKN-1-393dpsmrh8rcrllr3l8if6mf7xynckk3qtmmobkyvbkis2n61s-egb569j15x62vbykvpra1xgcm 172.17.125.68:2377`
+1. Check the cluster status in master machine:
+`sudo docker node ls`
