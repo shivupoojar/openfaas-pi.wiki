@@ -23,4 +23,12 @@ Manual helps to install OpenFaas(http://docs.openfaas.com/) on Raspberry Pi 3B m
 * Download Raspberry Pi iso image from the below ink https://www.raspberrypi.org/downloads/raspbian/
 1. Insert a SD card in your computer with help of card reader.
 1. Import a Rasberry Pi iso Image in balenaEtcher and select the target SD card.
-![](https://1drv.ms/u/s!At3RXYDdIey0gdVXRhIOzqMlS6UcQg?e=0X0nav)
+![Figure 1](https://github.com/shivupoojar/openfaas-pi/blob/master/image.png)
+Click on Flash.
+1. Insert a SD card in to Rasberry Pi and connect the keyboard, mouse, WiFi adapter and  monitor.
+1. Set the username and password of pi.
+1. Install docker and initiate docker swarm.
+``>> sudo apt-get update
+>> curl -sSL https://get.docker.com | sudo sh 
+>>curl -sSL https://cli.openfaas.com | sudo sh
+>> sudo docker swarm init
