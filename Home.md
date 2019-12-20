@@ -1,0 +1,26 @@
+Welcome to the openfaas-pi wiki!
+Manual helps to install OpenFaas(http://docs.openfaas.com/) on Raspberry Pi 3B model. Guide helps to create a simple use case on Raspberry Pi(RPi)device using serverless function and inserting a data to ThingSpeak cloud(https://thingspeak.com/).
+
+ **Contents:**
+* Hardware requirements
+* Flashing your micro SD card with balenaEtcher(https://www.balena.io/etcher/) and Deploying Docker 
+ Swarm(https://docs.docker.com/get-docker/)
+* Installing OpenFaaS
+* Deploy your first function with the Function Store
+* Deploy a function with the OpenFaaS CLI program.
+## Hardware requirements
+
+1. 2 Raspberry Pi 3 B Models
+1. Ethernet Cables / Wifi adapters
+1. Mouse/ keyboard
+1. SD Card with 4GB or more
+1. SD Card Reader
+1. HDMI converter
+1. SenseHat or sensors of your choice(We used pressure sensor mounted in SenseHat)
+*You can scale your hardware as per your requirements
+## Flashing your micro SD cards with balenaEtchcer and Deploying Docker Swarm
+* Download the balenaEtcher  software from the below link https://www.balena.io/etcher/ (SD Card flash software for windows)
+* Download Raspberry Pi iso image from the below ink https://www.raspberrypi.org/downloads/raspbian/
+1. Insert a SD card in your computer with help of card reader.
+1. Import a Rasberry Pi iso Image in balenaEtcher and select the target SD card.
+![](https://1drv.ms/u/s!At3RXYDdIey0gdVXRhIOzqMlS6UcQg?e=0X0nav)
