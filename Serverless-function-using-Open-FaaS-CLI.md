@@ -62,7 +62,7 @@ Pull the templates of serverless functions consisting of different language inte
 
 Check the downloaded templates:
 
-`ls templates`
+`ls template`
 
 ### Create a new openfaas function
 
