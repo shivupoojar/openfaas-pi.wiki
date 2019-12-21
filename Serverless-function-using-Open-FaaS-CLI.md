@@ -23,41 +23,159 @@ Creare a directory
 
 readsensor.py
 
-`import requests`
 
-`from sense_hat `
+```
+import requests
+from sense_hat import SenseHat
+while True:
+  try:
+     pressure=0        
+     sense = SenseHat()
+     pressure = sense.get_pressure()
+     #create json with sensed value
+     data = {'pressure':pressure}
+     print(pressure)        
 
-`import SenseHat`
+     #send http request to sense serverless 
+     #function with pressure data        `
+     r=requests.post('http://127.0.0.1:8080/function/sensor',data)      
+     
+     print(r.text)        
+     sense=SenseHat()  
+     sense.show_message(r.text)    
+ except KeyboardInterrupt :
+   sys.exit()
+```
+## Create a serverless function to process a sensor data
+(In master RPi)
 
-`import smbus`
+We are using faas-cli to create a functions and by default installed in the system or you can configure as given below
 
-`import time
+`sudo curl -sSL https://cli.openfaas.com | sudo sh`
 
- while True:     
+Create a directory to place your functions
 
-    `try:  `
+`mkdir serverless && cd serverless`
 
-        `pressure=0        `
+Pull the templates of serverless functions consisting of different language interpreters, Example: If your function to be written in go, than you should contain go lang template.
 
-        `sense = SenseHat()        `
+`sudo faas-cli template pull`
 
-        `pressure = sense.get_pressure()        `
+Check the downloaded templates:
 
-        `data = {'pressure':pressure}        `
+`ls templates`
 
-        `print(pressure)        `
+### Create a new openfaas function
 
-        `#send http request to sense serverless `
+Example: faas-cli new %your function name% --lang %your language name%
 
-        `#function with pressure data        `
+`faas-cli new fpressure --lang python3` 
 
-        `r=requests.post('http://127.0.0.1:8080/function/sensor',data)        `
+This will create three files
 
-        `print(r.text)        `
+**fpressure/handler.py**
 
-        `sense=SenseHat()        `
+In this file, you need to write the logic of your program.There 3 sections in our program:
 
-        `sense.show_message(r.text)    `
+1. Read the pressure data sent via http request by sensor.py
+1. Check the pressure value either less or greater than 1010
+1. Send the response either Yes or No, along with insertion in thingspeak.org if its Yes
 
-    `except KeyboardInterrupt:        `
-        `sys.exit()`
+handler.py
+
+```
+Input: pressure data 
+#Output: Response with data 'Y' or 'N' 
+(Character to display on SenseHat Display)
+# Yes : Indicates pressure value is higher than 1010
+# No : Indicates pressure value is lessar than 1010
+# If pressure value is higher than 1010, the value is inserted into ThingSpeak Cloud database.
+import requests
+def handle(req): 
+# auth. key from thingspeak website       
+    key='42ADHKJ^DE0ZUHIT' 
+# Endpoint url address to insert a data into 
+thingspeak    
+    URL='https://api.thingspeak.com/update?api_key=42ADHKJ^DE0ZUHIT&' 
+
+# Get the value from the http request body 
+# Extract string value, Ex: Pressure= 1010.19090 
+# Split by =, convert it into float   
+     data=req.split('=')    
+     value=float(data[1]) 
+# Check for higher or lower than 1010    
+if int(value) > 1010       
+    a= 'Y' 
+# Insert a data into thingspeak using HTTP GET method       
+    params1={'field1':data}       
+    r=requests.get(URL,params=params1)    
+else:       
+    a='N' 
+
+# return response with Y or N   
+    return (a)
+```
+
+**fpressure/requirements.txt **
+
+This file will help you to mention dependency packages need to include in your function.
+For Example: We use http requests to communication, so we need to include requests package in our function.
+
+`nano fpressure/requirements.txt` --> add _requests _ and save it.
+
+**fpressure.yml**
+
+This file describes the structure of your function and you can mention characteristics of your function such as environment variables, base image and so on..
+
+You can check
+`cat fpressure.yml` 
+
+### Build your function
+
+`faas-cli build -f fpressure.yml`
+
+It builds the docker image and you see the imgage in docker images local repo.
+
+`sudo docker images | grep fpressure`
+
+### Deploy your function
+
+`faas-cli deploy -f fpressure.yml`
+
+Your function is deployed and check in running containers list
+
+`sudo docker ps`
+
+### Invoke your function
+
+You can check the created function with size of replicas:
+
+`faas-cli list`
+
+You can check in openfaas dashboard http://127.0.0.1:8080/ui/ and invoke it once status changed to Ready state.
+
+You can invoke using below command
+
+```
+curl localhost:8080/function/fpressure --data-binary '{
+ "pressure": "1010.1111"
+}'
+```
+
+Finally, to test the use case run the below program
+
+```
+cd..
+python functions/read_sensor.py
+```
+You should see LED blink with Character Yes or No along with pressure data inserted in to thingspeak.org
+
+
+Invoking 
+
+ 
+
+
+
+ 
+
