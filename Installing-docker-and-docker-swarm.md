@@ -9,8 +9,6 @@
 
 `curl -sSL https://get.docker.com | sudo sh    `
 
-`curl -sSL https://cli.openfaas.com | sudo sh`
-
 `sudo docker swarm init`
 
 * Similarly prepare other raspberry pi devices as mentioned above.  
