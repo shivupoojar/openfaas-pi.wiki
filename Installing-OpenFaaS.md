@@ -15,5 +15,10 @@ _After completion of the command, it will display password for faas-cli to login
 
 Output Sample:
 ![](https://github.com/shivupoojar/openfaas-pi/blob/master/servicels.png)
+
 * Open the openfaas web console using url= https://youripadress:8080/ui/, if username and password required, than use the gateway username and password displayed after installation in step 1.
 ![](https://github.com/shivupoojar/openfaas-pi/blob/master/dashboard.png)
+
+# Install OpenFaas CLI 
+
+`curl -sSL https://cli.openfaas.com | sudo sh`
