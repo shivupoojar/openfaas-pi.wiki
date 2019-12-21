@@ -1,4 +1,4 @@
-## To perform the experiment in windows without using any sensors and RPi 
+## To perform an experiment in windows without using any sensors and RPi 
 
 Ref(https://rasor.github.io/openfaas-on-windows-devbox.html)
 
