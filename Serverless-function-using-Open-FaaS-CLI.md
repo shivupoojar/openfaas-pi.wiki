@@ -19,10 +19,9 @@ Install a http requests in Raspberry Pi
 
 Creare a directory 
 
-`mkdir functions && cd functions`
+`mkdir openfaas-pi && cd openfaas-pi`
 
 readsensor.py
-
 
 ```
 import requests
