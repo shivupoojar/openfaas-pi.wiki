@@ -156,7 +156,7 @@ You can check in openfaas dashboard http://127.0.0.1:8080/ui/ and invoke it once
 You can invoke using below command
 
 ```
-curl localhost:8080/function/fpressure --data-binary '{
+curl http://localhost:8080/function/fpressure --data-binary '{
  "pressure": "1010.1111"
 }'
 ```
